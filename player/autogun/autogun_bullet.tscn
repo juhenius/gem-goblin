@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://d2vtkv8vh70ij"]
+
+[ext_resource type="Script" uid="uid://c36i87krjxu38" path="res://player/autogun/autogun_bullet.gd" id="1_ks5rj"]
+[ext_resource type="Texture2D" uid="uid://b6buqkyoj43je" path="res://player/autogun/autogun_bullet.png" id="2_bnlw2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnlw2"]
+atlas = ExtResource("2_bnlw2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skaq4"]
+atlas = ExtResource("2_bnlw2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbrei"]
+atlas = ExtResource("2_bnlw2")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_js21c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnlw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skaq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbrei")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_skaq4"]
+
+[node name="AutogunBullet" type="Node2D"]
+script = ExtResource("1_ks5rj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_js21c")
+autoplay = "default"
+
+[node name="HitDetector" type="ShapeCast2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_skaq4")
+target_position = Vector2(10, 0)
+collision_mask = 5

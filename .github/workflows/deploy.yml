@@ -1,0 +1,75 @@
+name: publish to Itch.io
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  BUILD_DIR: build/webgl
+
+jobs:
+  build-webgl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+
+      - uses: chickensoft-games/setup-godot@v2
+        name: Setup Godot
+        with:
+          version: ${{ vars.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Verify Setup
+        run: |
+          godot --version
+
+      - name: Export WebGL
+        run: |
+          mkdir -p $BUILD_DIR
+          godot --headless --verbose \
+            --path . \
+            --export-release "Web" \
+            "$BUILD_DIR/index.html"
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebGL-Build
+          path: ${{ env.BUILD_DIR }}/*
+
+  deploy-itch:
+    needs:
+      - build-webgl
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download WebGL Build
+        uses: actions/download-artifact@v4
+        with:
+          name: WebGL-Build
+          path: ${{ env.BUILD_DIR }}
+
+      - name: Install Butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip
+          chmod +x butler
+          ./butler -V
+          sudo mv butler /usr/local/bin/
+
+      - name: Authenticate Butler
+        run: |
+          butler login
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCH_IO_API_KEY }}
+
+      - name: Deploy to itch.io
+        run: |
+          butler push "$BUILD_DIR" $ITCH_IO_USERNAME/$ITCH_IO_GAME_NAME:html
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCH_IO_API_KEY }}
+          ITCH_IO_USERNAME: ${{ vars.ITCH_IO_USERNAME }}
+          ITCH_IO_GAME_NAME: ${{ vars.ITCH_IO_GAME_NAME }}

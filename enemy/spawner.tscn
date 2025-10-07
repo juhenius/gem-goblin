@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://tc1a4248jttg"]
+
+[ext_resource type="Script" uid="uid://b62nmhvbt80to" path="res://enemy/spawner.gd" id="1_yp5lu"]
+
+[sub_resource type="Curve2D" id="Curve2D_ttk4a"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 332, -203, 0, 0, 0, 0, -333, -204, 0, 0, 0, 0, -332, 201, 0, 0, 0, 0, 332, 202, 0, 0, 0, 0, 332, -203)
+}
+point_count = 5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ka8ie"]
+radius = 12.0
+
+[node name="Spawner" type="Path2D"]
+curve = SubResource("Curve2D_ttk4a")
+script = ExtResource("1_yp5lu")
+
+[node name="Sampler" type="PathFollow2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(332, -203)
+rotation = -3.1400888
+
+[node name="ClearanceTester" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClearanceTester"]
+shape = SubResource("CircleShape2D_ka8ie")

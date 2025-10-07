@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://jmd88kvmyfio"]
+
+[ext_resource type="Script" uid="uid://dgr8ggl2fyau0" path="res://player/autogun/autogun.gd" id="1_s3wio"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s3wio"]
+radius = 128.0
+
+[node name="Autogun" type="Node2D"]
+script = ExtResource("1_s3wio")
+
+[node name="TargetTracker" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="Range" type="CollisionShape2D" parent="TargetTracker"]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_s3wio")

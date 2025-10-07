@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://j28vgvaros43"]
+
+[ext_resource type="Texture2D" uid="uid://cpymalxedtdwa" path="res://health/health_pickup.png" id="1_bg4be"]
+[ext_resource type="Script" uid="uid://dt2r08qlcb5u8" path="res://health/health_pickup.gd" id="1_ix2gb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg4be"]
+atlas = ExtResource("1_bg4be")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix2gb"]
+atlas = ExtResource("1_bg4be")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qy7wu"]
+atlas = ExtResource("1_bg4be")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vksm2"]
+atlas = ExtResource("1_bg4be")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nbgyv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg4be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix2gb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qy7wu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vksm2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcd4c"]
+
+[node name="health_pickup" type="Node2D"]
+script = ExtResource("1_ix2gb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nbgyv")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_xcd4c")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
